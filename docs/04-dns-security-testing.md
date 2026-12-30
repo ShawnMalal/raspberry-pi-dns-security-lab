@@ -71,21 +71,84 @@ configured domain blocklist.
 - DNS filtering provides a defensive control
   against configured unwanted domains.
 
+
 ## Custom Security Policy Experiment
 
-Status: In progress.
+### Objective
 
-The next experiment will validate custom domain
-blocking, query log correlation, and policy
-rollback using a harmless example domain.
+Validate administrator-defined DNS filtering
+rules through baseline testing, policy enforcement,
+event correlation, and policy rollback.
 
-## Limitations
+### Methodology
 
-DNS filtering is not a comprehensive intrusion
-detection or prevention system.
+1. Establish baseline DNS resolution for example.org.
+2. Create an exact domain denylist rule in Pi-hole.
+3. Repeat the DNS query to verify enforcement.
+4. Correlate client-side results with Pi-hole logs.
+5. Remove the custom denylist rule.
+6. Verify restoration of normal DNS resolution.
 
-Clients using alternative DNS resolvers or
-direct IP connections may bypass DNS filtering.
+The following command was used during each stage:
+
+```bash
+dig @192.168.1.243 example.org
+```
+
+### Experimental Results
+
+| Stage | Timestamp (PST) | DNS Response | Result |
+|---|---|---|---|
+| Baseline | 12:41:38 | Valid IPv4 addresses | PASS |
+| Enforcement | 12:43:31 | 0.0.0.0 | PASS |
+| Rollback | 12:44:27 | Original IPv4 addresses | PASS |
+
+### Response Time Observations
+
+| Stage | Client Query Time | Pi-hole Processing Time |
+|---|---|---|
+| Baseline | 41 ms | 15.6 ms |
+| Enforcement | 53 ms | 0.8 ms |
+| Rollback | 190 ms | 0.8 ms |
+
+These measurements represent individual observations
+and are not intended as a performance benchmark.
+
+### Security Event Correlation
+
+Pi-hole query logs were inspected to correlate
+client-side DNS requests with server-side events.
+
+The timestamps, requested domains, record types,
+client identifiers, and filtering statuses were
+consistent with the controlled experiment.
+
+### Extended DNS Error Analysis
+
+The blocked response contained Extended DNS Error
+code 15 and a denylist indicator, confirming
+administrator-defined policy enforcement.
+
+The rollback response contained Extended DNS Error
+code 3 and a TTL of zero, indicating a stale
+cached DNS response.
+
+### Security Findings
+
+- Custom DNS filtering policies were successfully enforced.
+- Client-side activity was correlated with server-side logs.
+- Existing blocklists and custom deny rules were distinguished.
+- DNS resolution was successfully restored after policy rollback.
+- DNS caching behavior was observed and analyzed.
+
+### Outcome
+
+All three stages of the controlled experiment passed.
+
+The experiment demonstrated the complete lifecycle
+of a DNS security policy, including baseline testing,
+implementation, validation, monitoring, and rollback.
+
 
 ## Skills Demonstrated
 
