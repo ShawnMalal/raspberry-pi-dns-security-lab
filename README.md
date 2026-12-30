@@ -47,7 +47,7 @@ The project simulates security monitoring and defensive networking practices in 
 - [x] Verify operating system updates
 - [x] Configure wireless network connectivity
 - [x] Configure DHCP reservation
-- [ ] Deploy Pi-hole
+- [x] Deploy Pi-hole
 - [ ] Configure DNS filtering
 - [ ] Conduct DNS security testing
 - [ ] Perform packet capture and analysis
