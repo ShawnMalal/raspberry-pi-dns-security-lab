@@ -44,9 +44,9 @@ The project simulates security monitoring and defensive networking practices in 
 - [x] Establish remote Linux administration
 - [x] Verify system resources
 - [x] Inspect network configuration
-- [ ] Verify operating system updates
-- [ ] Configure Ethernet connectivity
-- [ ] Configure DHCP reservation
+- [x] Verify operating system updates
+- [x] Configure wireless network connectivity
+- [x] Configure DHCP reservation
 - [ ] Deploy Pi-hole
 - [ ] Configure DNS filtering
 - [ ] Conduct DNS security testing
