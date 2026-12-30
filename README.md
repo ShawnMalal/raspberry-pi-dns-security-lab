@@ -57,6 +57,7 @@ The project simulates security monitoring and defensive networking practices in 
 ## Technical Documentation
 
 - [Phase 1: Linux Server Setup](docs/01-linux-server-setup.md)
+- [Phase 2: Network Configuration](docs/02-network-configuration.md)
 
 ## Skills Demonstrated
 
