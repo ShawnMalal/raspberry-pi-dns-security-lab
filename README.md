@@ -48,8 +48,8 @@ The project simulates security monitoring and defensive networking practices in 
 - [x] Configure wireless network connectivity
 - [x] Configure DHCP reservation
 - [x] Deploy Pi-hole
-- [ ] Configure DNS filtering
-- [ ] Conduct DNS security testing
+- [x] Configure DNS filtering
+- [x] Conduct DNS security testing
 - [ ] Perform packet capture and analysis
 - [ ] Implement Linux security hardening
 - [ ] Develop Python log analysis scripts
@@ -59,6 +59,7 @@ The project simulates security monitoring and defensive networking practices in 
 - [Phase 1: Linux Server Setup](docs/01-linux-server-setup.md)
 - [Phase 2: Network Configuration](docs/02-network-configuration.md)
 - [Phase 3: Pi-hole Deployment](docs/03-pihole-installation.md)
+- [Phase 4: DNS Security Testing](docs/04-dns-security-testing.md)
 
 ## Skills Demonstrated
 
