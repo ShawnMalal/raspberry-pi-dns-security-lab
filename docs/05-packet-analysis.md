@@ -89,21 +89,74 @@ enforcement at the network packet level.
 - Local blocklist enforcement produced a rapid
   DNS response in the observed transaction.
 
+
 ## Wireshark Analysis
 
-Status: In progress.
+### PCAP Collection and Transfer
 
-The next stage involves exporting a PCAP file,
-securely transferring it to the administration
-client, and performing graphical protocol analysis.
+A second controlled DNS packet capture was
+saved in PCAP format using tcpdump.
 
-## Limitations
+The capture was securely transferred from
+the Raspberry Pi to the macOS administration
+client using SCP and opened in Wireshark.
 
-The capture was restricted to conventional DNS
-traffic associated with an authorized client.
+### Capture Verification
 
-Encrypted DNS and unrelated network traffic
-were outside the scope of this experiment.
+| Metric | Result |
+|---|---|
+| Capture file | dns-baseline.pcap |
+| Total packets | 6 |
+| DNS transactions | 3 |
+| DNS requests | 3 |
+| DNS responses | 3 |
+
+### Transaction Correlation
+
+| Domain | Transaction ID | Response interval |
+|---|---|---|
+| example.com | 0xb189 | 20.393 ms |
+| doubleclick.net | 0xd707 | 0.134 ms |
+| example.org | 0xf163 | 16.575 ms |
+
+DNS requests and responses were correlated
+using matching transaction identifiers.
+
+Response intervals were calculated using
+packet capture timestamps.
+
+### Protocol Layer Inspection
+
+The captured DNS request demonstrated
+multiple network protocol layers:
+
+- Layer 2: Ethernet II frame representation
+- Layer 3: IPv4 addressing
+- Layer 4: UDP transport
+- Layer 7: DNS application protocol
+
+The doubleclick.net query originated from
+temporary UDP port 51345 and was directed
+to the DNS server on port 53.
+
+### Display Filter Analysis
+
+The Wireshark DNS display filter successfully
+isolated all six DNS packets.
+
+Additional display filters and detailed
+blocked-response inspection are pending
+final verification.
+
+### Data Privacy
+
+Original packet capture files are retained
+locally to prevent unnecessary disclosure
+of network identifiers.
+
+Sanitized screenshots are used as public
+portfolio evidence.
+
 
 ## Skills Demonstrated
 
