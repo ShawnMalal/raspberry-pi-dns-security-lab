@@ -66,7 +66,15 @@ A router-side DHCP reservation is the preferred
 method for maintaining a consistent DNS server
 address while minimizing IP address conflicts.
 
-Reservation status: pending final confirmation.
+A DHCP reservation was successfully configured
+through the My Spectrum application.
+
+The Raspberry Pi retained its assigned IPv4
+address following a system reboot, confirming
+persistent network connectivity.
+
+Operating system packages were also successfully
+updated prior to DNS service deployment.
 
 ## Reboot and Connectivity Testing
 
