@@ -141,15 +141,6 @@ cached DNS response.
 - DNS resolution was successfully restored after policy rollback.
 - DNS caching behavior was observed and analyzed.
 
-### Outcome
-
-All three stages of the controlled experiment passed.
-
-The experiment demonstrated the complete lifecycle
-of a DNS security policy, including baseline testing,
-implementation, validation, monitoring, and rollback.
-
-
 ## Skills Demonstrated
 
 - DNS protocol analysis
@@ -158,3 +149,11 @@ implementation, validation, monitoring, and rollback.
 - Blocklist validation
 - Defensive security control testing
 - Security policy verification
+  
+### Outcome
+
+All three stages of the controlled experiment passed.
+
+The experiment demonstrated the complete lifecycle
+of a DNS security policy, including baseline testing,
+implementation, validation, monitoring, and rollback.
