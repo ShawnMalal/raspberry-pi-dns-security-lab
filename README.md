@@ -58,6 +58,7 @@ The project simulates security monitoring and defensive networking practices in 
 
 - [Phase 1: Linux Server Setup](docs/01-linux-server-setup.md)
 - [Phase 2: Network Configuration](docs/02-network-configuration.md)
+- [Phase 3: Pi-hole Deployment](docs/03-pihole-installation.md)
 
 ## Skills Demonstrated
 
