@@ -89,6 +89,63 @@ open while new connections are tested.
 - Firewall configuration: Pending
 - Post-hardening validation: Pending
 
+
+## Service Dependency Assessment
+
+Active NFS mounts and RPC service dependencies
+were investigated before modifying system services.
+
+```bash
+findmnt -t nfs,nfs4
+systemctl list-dependencies --reverse rpcbind.service
+systemctl list-dependencies --reverse rpcbind.socket
+systemctl get-default
+```
+
+### Findings
+
+- No active NFS mounts were detected.
+- RPC dependencies primarily involved standard
+  system targets and socket activation.
+- The default boot target was graphical.target.
+- Graphical and peripheral services were identified
+  as potential hardening opportunities.
+
+## Host-Based Firewall Installation
+
+Uncomplicated Firewall (UFW) was installed to
+implement host-based network access controls.
+
+```bash
+sudo apt install ufw -y
+sudo ufw status verbose
+grep '^IPV6=' /etc/default/ufw
+```
+
+### Installation Results
+
+| Parameter | Result |
+|---|---|
+| UFW version | 0.36.2 |
+| Initial firewall status | Inactive |
+| IPv6 support | Enabled |
+| iptables backend | nftables |
+
+## Proposed Firewall Policy
+
+- Deny unsolicited inbound traffic by default.
+- Allow outbound traffic by default.
+- Restrict SSH and web administration to the
+  authorized administration client.
+- Permit conventional DNS traffic from the
+  local IPv4 subnet.
+- Enable firewall logging.
+- Account for IPv6 connectivity before activation.
+
+Firewall activation and post-implementation
+validation remain pending.
+
+
 ## Skills Demonstrated
 
 - Linux security auditing
