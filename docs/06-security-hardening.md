@@ -189,16 +189,38 @@ An IPv4 SSH session was successfully established
 before firewall activation to reduce the risk of
 administrative lockout.
 
-## Implementation Status
 
-- Security baseline audit: Complete
-- Service reduction: Verified
-- UFW installation: Complete
-- Firewall rule configuration: Complete
-- Firewall activation: Pending
-- Network access validation: Pending
-- Firewall log investigation: Pending
+## Final Access Control Validation
 
+A Windows computer was used as a non-administrative
+client to validate DNS functionality independently
+of the administrative MacBook.
+
+DNS resolution was successfully tested using nslookup.
+
+The firewall policy separates administrative access
+from ordinary DNS client access, implementing the
+principle of least privilege.
+
+## Phase 6 Conclusion
+
+The Raspberry Pi was hardened through service
+reduction, SSH configuration management, and
+host-based firewall enforcement.
+
+Key achievements:
+
+- Reduced listening network sockets by 20%.
+- Reduced running services by 14.3%.
+- Reduced maximum SSH authentication attempts by 50%.
+- Disabled remote root authentication.
+- Implemented five explicit firewall allow rules.
+- Verified firewall enforcement using Nmap.
+- Investigated ten logged blocked TCP packets.
+- Validated DNS functionality from a secondary client.
+
+The project demonstrates practical defense-in-depth,
+network access control, and security event analysis.
 
 
 ## Skills Demonstrated
