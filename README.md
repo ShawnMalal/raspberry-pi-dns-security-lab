@@ -50,7 +50,7 @@ The project simulates security monitoring and defensive networking practices in 
 - [x] Deploy Pi-hole
 - [x] Configure DNS filtering
 - [x] Conduct DNS security testing
-- [ ] Perform packet capture and analysis
+- [x] Perform packet capture and analysis
 - [ ] Implement Linux security hardening
 - [ ] Develop Python log analysis scripts
 
