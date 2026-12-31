@@ -33,8 +33,8 @@ The project simulates security monitoring and defensive networking practices in 
 | Administration Client | macOS |
 | Testing Client | Windows |
 | Remote Access | OpenSSH / Ed25519 |
-| DNS Filtering | Pi-hole (planned) |
-| Packet Analysis | Wireshark / tcpdump (planned) |
+| DNS Filtering | Pi-hole |
+| Packet Analysis | Wireshark / tcpdump |
 | Scripting | Python |
 
 ## Project Progress
