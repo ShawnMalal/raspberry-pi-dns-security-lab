@@ -131,19 +131,74 @@ grep '^IPV6=' /etc/default/ufw
 | IPv6 support | Enabled |
 | iptables backend | nftables |
 
-## Proposed Firewall Policy
 
-- Deny unsolicited inbound traffic by default.
-- Allow outbound traffic by default.
-- Restrict SSH and web administration to the
-  authorized administration client.
-- Permit conventional DNS traffic from the
-  local IPv4 subnet.
-- Enable firewall logging.
-- Account for IPv6 connectivity before activation.
+## Service Attack Surface Reduction
 
-Firewall activation and post-implementation
-validation remain pending.
+Unnecessary services were identified through
+network socket enumeration and service dependency
+analysis.
+
+The following services were no longer running
+during the post-hardening audit:
+
+- rpcbind
+- nfs-blkmap
+- bluetooth
+- lightdm
+
+Required DNS, SSH, and wireless networking
+services remained operational.
+
+### Before-and-After Comparison
+
+| Metric | Before | After | Reduction |
+|---|---|---|---|
+| Running services | 21 | 18 | 14.3% |
+| Listening sockets | 20 | 16 | 20.0% |
+
+PackageKit appeared in the subsequent service
+audit, resulting in a net reduction of three
+running services.
+
+TCP and UDP port 111 were no longer listening
+on IPv4 or IPv6 following service reduction.
+
+## Firewall Rule Configuration
+
+UFW was configured with a default-deny inbound
+policy and a default-allow outbound policy.
+
+Administrative access was restricted to the
+authorized administration client's IPv4 address.
+
+| Service | Port | Protocol | Authorized Source |
+|---|---|---|---|
+| SSH | 22 | TCP | Administration client |
+| HTTP | 80 | TCP | Administration client |
+| HTTPS | 443 | TCP | Administration client |
+| DNS | 53 | UDP | Local IPv4 subnet |
+| DNS | 53 | TCP | Local IPv4 subnet |
+
+Firewall logging was configured at the low level.
+
+IPv6 firewall support remained enabled.
+
+## Administrative Connectivity
+
+An IPv4 SSH session was successfully established
+before firewall activation to reduce the risk of
+administrative lockout.
+
+## Implementation Status
+
+- Security baseline audit: Complete
+- Service reduction: Verified
+- UFW installation: Complete
+- Firewall rule configuration: Complete
+- Firewall activation: Pending
+- Network access validation: Pending
+- Firewall log investigation: Pending
+
 
 
 ## Skills Demonstrated
