@@ -60,6 +60,7 @@ The project simulates security monitoring and defensive networking practices in 
 - [Phase 2: Network Configuration](docs/02-network-configuration.md)
 - [Phase 3: Pi-hole Deployment](docs/03-pihole-installation.md)
 - [Phase 4: DNS Security Testing](docs/04-dns-security-testing.md)
+- [Phase 5: Packet Analysis](docs/05-packet-analysis.md)
 
 ## Skills Demonstrated
 
