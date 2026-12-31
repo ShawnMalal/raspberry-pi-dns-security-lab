@@ -223,6 +223,72 @@ The project demonstrates practical defense-in-depth,
 network access control, and security event analysis.
 
 
+## Final System Verification
+
+Following implementation of the Linux hardening
+and firewall policies, final system verification
+was performed on December 30, 2026.
+
+| Security Component | Result |
+|---|---|
+| UFW firewall status | Active |
+| Default inbound policy | Deny |
+| Default outbound policy | Allow |
+| Firewall startup configuration | Enabled |
+| Firewall logging | Enabled (low) |
+| Explicit inbound allow rules | 5 |
+| Emergency rollback timer | Not scheduled |
+| Pi-hole FTL | Operational |
+| DNS filtering | Enabled |
+| Default boot target | multi-user.target |
+
+The firewall was configured to start automatically
+during system boot. No emergency firewall rollback
+timer remained scheduled.
+
+Pi-hole continued listening on TCP and UDP port 53,
+with DNS filtering enabled following implementation
+of the security hardening controls.
+
+## Final Security Outcomes
+
+- Reduced listening network sockets from 20 to 16.
+- Reduced running services from 21 to 18.
+- Reduced maximum SSH authentication attempts
+  from 6 to 3.
+- Disabled remote root authentication.
+- Restricted administrative network access.
+- Implemented default-deny inbound firewall policies.
+- Validated firewall enforcement using Nmap.
+- Investigated 10 logged blocked TCP packets.
+- Confirmed DNS resolution from a secondary client.
+- Configured persistent firewall startup.
+
+## Validation Limitations
+
+Firewall startup configuration was verified through
+systemctl. A post-hardening reboot test was not
+performed during this verification.
+
+IPv6-specific access restrictions were not
+independently tested.
+
+Secondary-client DNS resolution was confirmed,
+but detailed administrative port test results
+were not retained.
+
+## Conclusion
+
+The Raspberry Pi DNS security lab successfully
+implements multiple complementary security controls
+through service reduction, secure authentication,
+DNS filtering, network access restrictions,
+and host-based firewall monitoring.
+
+Phase 6 Status: COMPLETE
+
+
+
 ## Skills Demonstrated
 
 - Linux security auditing
