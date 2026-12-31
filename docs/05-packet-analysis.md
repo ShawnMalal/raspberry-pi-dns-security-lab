@@ -139,23 +139,69 @@ The doubleclick.net query originated from
 temporary UDP port 51345 and was directed
 to the DNS server on port 53.
 
+
 ### Display Filter Analysis
 
-The Wireshark DNS display filter successfully
-isolated all six DNS packets.
+Wireshark display filters were used to isolate
+DNS requests, responses, individual transactions,
+and null IPv4 blocking responses.
 
-Additional display filters and detailed
-blocked-response inspection are pending
-final verification.
+| Filter | Purpose |
+|---|---|
+| `dns` | Display DNS traffic |
+| `dns.flags.response == 0` | Isolate DNS requests |
+| `dns.flags.response == 1` | Isolate DNS responses |
+| `dns.qry.name == "doubleclick.net"` | Investigate a specific domain |
+| `dns.a == 0.0.0.0` | Identify null IPv4 responses |
+| `dns.id == 0xd707` | Correlate a DNS transaction |
 
-### Data Privacy
+### Blocked DNS Response Investigation
 
-Original packet capture files are retained
-locally to prevent unnecessary disclosure
-of network identifiers.
+Packet 4 was inspected to verify DNS filtering
+at the protocol level.
 
-Sanitized screenshots are used as public
-portfolio evidence.
+| Field | Observed Value |
+|---|---|
+| Transaction ID | 0xd707 |
+| DNS flags | 0x8580 |
+| Response code | NOERROR |
+| Domain | doubleclick.net |
+| Record type | A |
+| Answer address | 0.0.0.0 |
+| DNS TTL | 2 seconds |
+| Response interval | 134 microseconds |
+
+The response transaction identifier matched
+the original DNS request in packet 3.
+
+The null IPv4 answer independently confirmed
+Pi-hole's DNS blocking behavior.
+
+### Multi-Source Telemetry Correlation
+
+DNS filtering behavior was validated using
+four complementary sources:
+
+- dig command-line DNS responses
+- Pi-hole application query logs
+- tcpdump network packet captures
+- Wireshark protocol inspection
+
+This approach demonstrated how application-level
+security events can be corroborated using
+independent network-level evidence.
+
+
+### Outcome
+
+Successfully captured, transferred, filtered,
+and analyzed DNS network traffic.
+
+Packet-level analysis independently validated
+the effectiveness of the configured DNS
+filtering control.
+
+Phase 5 completed.
 
 
 ## Skills Demonstrated
